@@ -614,6 +614,242 @@
   })();
 </script>
 
+<!-- POP-UP SHOP — promuove tutti i prodotti in vendita nello shop (formaggi, pane e focacce). Attivo dal 4 dicembre 2026 al 6 gennaio 2027, una sola volta per visitatore. Chiave shop-popup-seen, indipendente dagli altri pop-up. Ha la precedenza sul pop-up delle feste: va posizionato PRIMA nel documento così da rivendicare __popupClaimed per primo quando è nella sua finestra. La riga del pane sparisce da sola dopo il 17 dicembre, il resto del pop-up resta. -->
+<style>
+  #shop-popup-root {
+    --radius: 20px;
+    font-family: 'Work Sans', sans-serif;
+  }
+
+  #shop-popup-root * { box-sizing: border-box; }
+
+  #shop-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 42, 34, 0.45);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease;
+    z-index: 9998;
+  }
+  #shop-popup-overlay.is-open { opacity: 1; visibility: visible; }
+
+  #shop-popup-card {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 100%);
+    width: 100%;
+    max-width: 420px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--cream);
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -10px 40px rgba(43, 42, 34, 0.25);
+    z-index: 9999;
+    transition: transform 0.45s cubic-bezier(.2,.9,.25,1);
+  }
+  #shop-popup-overlay.is-open #shop-popup-card { transform: translate(-50%, 0); }
+
+  @media (min-width: 640px) {
+    #shop-popup-card {
+      bottom: 50%;
+      transform: translate(-50%, 60%);
+      opacity: 0;
+      border-radius: var(--radius);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    #shop-popup-overlay.is-open #shop-popup-card {
+      transform: translate(-50%, 50%);
+      opacity: 1;
+    }
+  }
+
+  #shop-popup-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(43, 42, 34, 0.08);
+    color: var(--pine-deep);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  #shop-popup-close:hover { background: rgba(43, 42, 34, 0.16); }
+
+  .shop-popup-hero {
+    position: relative;
+    padding: 30px 28px 18px;
+    overflow: hidden;
+  }
+  .shop-popup-hero svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; opacity: 0.9; }
+
+  .shop-popup-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay-text);
+    font-weight: 500;
+    margin: 0 0 10px;
+  }
+
+  .shop-popup-title {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--ink);
+    margin: 0 0 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .shop-popup-teaser {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .shop-popup-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(43, 42, 34, 0.12);
+  }
+  .shop-popup-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(43, 42, 34, 0.12);
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .shop-popup-list li.shop-popup-list-note {
+    font-style: italic;
+    color: var(--clay-text);
+  }
+
+  .shop-popup-body { padding: 0 28px 28px; }
+
+  .shop-popup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .shop-popup-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+  .shop-popup-btn-primary { background: var(--pine-deep); color: var(--cream); }
+  .shop-popup-btn-primary:hover { opacity: 0.88; }
+  .shop-popup-btn-ghost { background: transparent; color: var(--ink); border-color: rgba(43, 42, 34, 0.25); }
+  .shop-popup-btn-ghost:hover { background: rgba(43, 42, 34, 0.06); }
+</style>
+
+<div id="shop-popup-root">
+  <div id="shop-popup-overlay">
+    <div id="shop-popup-card" role="dialog" aria-modal="true" aria-labelledby="shop-popup-title" tabindex="-1">
+      <button id="shop-popup-close" aria-label="Chiudi">&times;</button>
+
+      <div class="shop-popup-hero">
+        <p class="shop-popup-eyebrow">Lo shop di AMALGA</p>
+        <h2 id="shop-popup-title" class="shop-popup-title">Nello shop, per Natale</h2>
+        <p class="shop-popup-teaser">I nostri formaggi e, fino al 17 dicembre, il pane e le focacce di casa. Si ordina su WhatsApp e si ritira a El Malget.</p>
+
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none">
+          <path d="M0,40 L0,26 L60,10 L110,28 L170,4 L230,24 L290,12 L340,30 L400,18 L400,40 Z" fill="#D6A23F" opacity="0.25"/>
+        </svg>
+      </div>
+
+      <div class="shop-popup-body">
+        <ul class="shop-popup-list">
+          <li>Casolét di Malga Bordolona</li>
+          <li>Nostrano fresco di Malga Bordolona</li>
+          <li>Nostrano di Malga Bordolona</li>
+          <li>Nostrano stagionato di Malga Bordolona</li>
+          <li class="shop-popup-list-note" id="shop-popup-pane">Pane di casa e focacce (fino al 17 dicembre)</li>
+        </ul>
+
+        <div class="shop-popup-actions">
+          <a class="shop-popup-btn shop-popup-btn-primary" href="shop.html" aria-label="Vai allo shop">Vai allo shop</a>
+          <a class="shop-popup-btn shop-popup-btn-ghost" href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%20dallo%20shop.%20Prodotto%20e%20peso%20in%20kg%3A%20___." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp al 338 178 3221">Scrivici su WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var overlay = document.getElementById('shop-popup-overlay');
+    var card = document.getElementById('shop-popup-card');
+    var closeBtn = document.getElementById('shop-popup-close');
+
+    var STORAGE_KEY = 'shop-popup-seen';
+    var previouslyFocused = null;
+
+    var alreadySeen = false;
+    try { alreadySeen = !!localStorage.getItem(STORAGE_KEY); } catch (e) {}
+
+    function openPopup() {
+      previouslyFocused = document.activeElement;
+      overlay.classList.add('is-open');
+      if (card) card.focus();
+    }
+    function closePopup() {
+      overlay.classList.remove('is-open');
+      try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
+    }
+
+    // La riga del pane sparisce da sola dopo il 17 dicembre; il resto del pop-up resta invariato.
+    var PANE_FINE = new Date('2026-12-17T23:59:59+01:00');
+    if (new Date() > PANE_FINE) {
+      var paneRiga = document.getElementById('shop-popup-pane');
+      if (paneRiga) paneRiga.hidden = true;
+    }
+
+    var SHOP_POPUP_START = new Date('2026-12-04T00:00:00+01:00');
+    var SHOP_POPUP_END = new Date('2027-01-06T23:59:59+01:00');
+
+    var now = new Date();
+    if (now >= SHOP_POPUP_START && now <= SHOP_POPUP_END && !alreadySeen && !window.__popupClaimed) {
+      window.__popupClaimed = 'shop';
+      setTimeout(openPopup, 2500);
+    }
+
+    closeBtn.addEventListener('click', closePopup);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closePopup();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) closePopup();
+    });
+  })();
+</script>
+
 <!-- POP-UP NATALE E CAPODANNO A EL MALGET — attivo dal 1 al 24 dicembre 2026, una sola volta per visitatore. Ha la precedenza sul pop-up della fattoria. -->
 <style>
   #feste-popup-root {
@@ -810,7 +1046,7 @@
     var CAMPAIGN_END = new Date('2026-12-24T23:59:59+01:00');
 
     var now = new Date();
-    if (now >= CAMPAIGN_START && now <= CAMPAIGN_END && !alreadySeen) {
+    if (now >= CAMPAIGN_START && now <= CAMPAIGN_END && !alreadySeen && !window.__popupClaimed) {
       window.__popupClaimed = 'feste';
       setTimeout(openPopup, 2500);
     }
@@ -1079,231 +1315,6 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closePopup();
-    });
-  })();
-</script>
-
-<!-- POP-UP SHOP — promuove tutti i prodotti in vendita nello shop (formaggi, pane e focacce). Chiave shop-popup-seen, indipendente dagli altri pop-up. Nessuna finestra di date: una sola volta per visitatore, finché non viene rimosso manualmente. Cede la precedenza a natale-popup e feste-popup se uno dei due l'ha già rivendicata. -->
-<style>
-  #shop-popup-root {
-    --radius: 20px;
-    font-family: 'Work Sans', sans-serif;
-  }
-
-  #shop-popup-root * { box-sizing: border-box; }
-
-  #shop-popup-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(43, 42, 34, 0.45);
-    backdrop-filter: blur(3px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s ease;
-    z-index: 9998;
-  }
-  #shop-popup-overlay.is-open { opacity: 1; visibility: visible; }
-
-  #shop-popup-card {
-    position: fixed;
-    left: 50%;
-    bottom: 0;
-    transform: translate(-50%, 100%);
-    width: 100%;
-    max-width: 420px;
-    max-height: 88vh;
-    overflow-y: auto;
-    background: var(--cream);
-    border-radius: var(--radius) var(--radius) 0 0;
-    box-shadow: 0 -10px 40px rgba(43, 42, 34, 0.25);
-    z-index: 9999;
-    transition: transform 0.45s cubic-bezier(.2,.9,.25,1);
-  }
-  #shop-popup-overlay.is-open #shop-popup-card { transform: translate(-50%, 0); }
-
-  @media (min-width: 640px) {
-    #shop-popup-card {
-      bottom: 50%;
-      transform: translate(-50%, 60%);
-      opacity: 0;
-      border-radius: var(--radius);
-      transition: transform 0.4s ease, opacity 0.4s ease;
-    }
-    #shop-popup-overlay.is-open #shop-popup-card {
-      transform: translate(-50%, 50%);
-      opacity: 1;
-    }
-  }
-
-  #shop-popup-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(43, 42, 34, 0.08);
-    color: var(--pine-deep);
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-  }
-  #shop-popup-close:hover { background: rgba(43, 42, 34, 0.16); }
-
-  .shop-popup-hero {
-    position: relative;
-    padding: 30px 28px 18px;
-    overflow: hidden;
-  }
-  .shop-popup-hero svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; opacity: 0.9; }
-
-  .shop-popup-eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--clay-text);
-    font-weight: 500;
-    margin: 0 0 10px;
-  }
-
-  .shop-popup-title {
-    font-family: 'Fraunces', serif;
-    font-size: 30px;
-    line-height: 1.1;
-    color: var(--ink);
-    margin: 0 0 8px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .shop-popup-teaser {
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ink);
-    margin: 0;
-    position: relative;
-    z-index: 1;
-  }
-
-  .shop-popup-list {
-    list-style: none;
-    margin: 18px 0 0;
-    padding: 0;
-    border-top: 1px solid rgba(43, 42, 34, 0.12);
-  }
-  .shop-popup-list li {
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(43, 42, 34, 0.12);
-    font-size: 14px;
-    color: var(--ink);
-  }
-  .shop-popup-list li.shop-popup-list-note {
-    font-style: italic;
-    color: var(--clay-text);
-  }
-
-  .shop-popup-body { padding: 0 28px 28px; }
-
-  .shop-popup-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 18px;
-  }
-
-  .shop-popup-btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    font-family: 'Work Sans', sans-serif;
-    font-size: 14px;
-    letter-spacing: 0.02em;
-    padding: 13px 20px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: opacity 0.2s ease, background 0.2s ease;
-  }
-  .shop-popup-btn-primary { background: var(--pine-deep); color: var(--cream); }
-  .shop-popup-btn-primary:hover { opacity: 0.88; }
-  .shop-popup-btn-ghost { background: transparent; color: var(--ink); border-color: rgba(43, 42, 34, 0.25); }
-  .shop-popup-btn-ghost:hover { background: rgba(43, 42, 34, 0.06); }
-</style>
-
-<div id="shop-popup-root">
-  <div id="shop-popup-overlay">
-    <div id="shop-popup-card" role="dialog" aria-modal="true" aria-labelledby="shop-popup-title" tabindex="-1">
-      <button id="shop-popup-close" aria-label="Chiudi">&times;</button>
-
-      <div class="shop-popup-hero">
-        <p class="shop-popup-eyebrow">Lo shop di AMALGA</p>
-        <h2 id="shop-popup-title" class="shop-popup-title">Nello shop, per Natale</h2>
-        <p class="shop-popup-teaser">I nostri formaggi e, fino al 17 dicembre, il pane e le focacce di casa. Si ordina su WhatsApp e si ritira a El Malget.</p>
-
-        <svg viewBox="0 0 400 40" preserveAspectRatio="none">
-          <path d="M0,40 L0,26 L60,10 L110,28 L170,4 L230,24 L290,12 L340,30 L400,18 L400,40 Z" fill="#D6A23F" opacity="0.25"/>
-        </svg>
-      </div>
-
-      <div class="shop-popup-body">
-        <ul class="shop-popup-list">
-          <li>Casolét di Malga Bordolona</li>
-          <li>Nostrano fresco di Malga Bordolona</li>
-          <li>Nostrano di Malga Bordolona</li>
-          <li>Nostrano stagionato di Malga Bordolona</li>
-          <li class="shop-popup-list-note">Pane di casa e focacce (fino al 17 dicembre)</li>
-        </ul>
-
-        <div class="shop-popup-actions">
-          <a class="shop-popup-btn shop-popup-btn-primary" href="shop.html" aria-label="Vai allo shop">Vai allo shop</a>
-          <a class="shop-popup-btn shop-popup-btn-ghost" href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%20dallo%20shop.%20Prodotto%20e%20peso%20in%20kg%3A%20___." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp al 338 178 3221">Scrivici su WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  (function () {
-    var overlay = document.getElementById('shop-popup-overlay');
-    var card = document.getElementById('shop-popup-card');
-    var closeBtn = document.getElementById('shop-popup-close');
-
-    var STORAGE_KEY = 'shop-popup-seen';
-    var previouslyFocused = null;
-
-    var alreadySeen = false;
-    try { alreadySeen = !!localStorage.getItem(STORAGE_KEY); } catch (e) {}
-
-    function openPopup() {
-      previouslyFocused = document.activeElement;
-      overlay.classList.add('is-open');
-      if (card) card.focus();
-    }
-    function closePopup() {
-      overlay.classList.remove('is-open');
-      try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
-      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
-        previouslyFocused.focus();
-      }
-    }
-
-    if (!alreadySeen && !window.__popupClaimed) {
-      window.__popupClaimed = 'shop';
-      setTimeout(openPopup, 2500);
-    }
-
-    closeBtn.addEventListener('click', closePopup);
-    overlay.addEventListener('click', function (e) {
-      if (e.target === overlay) closePopup();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && overlay.classList.contains('is-open')) closePopup();
     });
   })();
 </script>
