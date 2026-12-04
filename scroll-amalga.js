@@ -124,12 +124,23 @@
   }
 
   // Ricalcola i trigger quando le immagini finiscono di caricare
-  // (stesso accorgimento di Viaggioperdue, con debounce)
+  // (stesso accorgimento di Viaggioperdue, con debounce). Se un'immagine
+  // è già in cache, il suo evento "load" è già scattato prima che questo
+  // listener venga collegato e non lo intercetteremo mai: il controllo
+  // "complete" qui sotto copre anche quel caso, così un eventuale
+  // ricalcolo dell'altezza dovuto a immagini (comprese quelle già in
+  // cache) arriva comunque a ScrollTrigger.
   let timeoutId;
+  function ricalcolaTrigger() {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(function () { ScrollTrigger.refresh(); }, 150);
+  }
   document.querySelectorAll("img").forEach(function (img) {
-    img.addEventListener("load", function () {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(function () { ScrollTrigger.refresh(); }, 150);
-    });
+    if (img.complete) ricalcolaTrigger();
+    else img.addEventListener("load", ricalcolaTrigger);
   });
+  // Rete di sicurezza: a layout e immagini definitivamente stabili,
+  // un ultimo refresh assicura che ogni sezione già dentro (o sopra)
+  // il viewport in quel momento risulti visibile.
+  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();
