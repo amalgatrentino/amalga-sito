@@ -55,7 +55,7 @@
     .forEach(function (sezione) {
       gsap.from(sezione, {
         opacity: 0, y: 30, duration: 0.9, ease: "power2.out",
-        scrollTrigger: { trigger: sezione, start: "top 85%", toggleActions: "play none none none" }
+        scrollTrigger: { trigger: sezione, start: "top 85%", toggleActions: "play none none none", once: true }
       });
     });
 
