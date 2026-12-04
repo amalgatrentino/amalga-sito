@@ -42,6 +42,68 @@
     .product-grid{grid-template-columns:1fr;}
     .product-card img{height:300px;}
   }
+
+  /* ---------- Selezione prodotti e riepilogo ordine ---------- */
+  .order-controls{ margin-top:18px; }
+  .order-check{
+    display:flex; align-items:center; gap:10px; min-height:44px;
+    cursor:pointer; font-size:0.92rem; color:var(--ink, #2B2A22);
+  }
+  .order-check input[type="checkbox"]{
+    width:22px; height:22px; min-width:22px; accent-color:var(--pine-deep); cursor:pointer;
+  }
+  .qty-stepper{ display:flex; align-items:center; gap:12px; margin-top:12px; }
+  .qty-stepper .qty-btn{
+    width:40px; height:40px; min-width:40px; border-radius:50%; border:1px solid var(--line);
+    background:var(--cream); color:var(--pine-deep); font-size:18px; line-height:1; cursor:pointer;
+  }
+  .qty-stepper .qty-btn:hover:not(:disabled){ background:var(--cream-2); }
+  .qty-stepper .qty-btn:disabled{ opacity:0.35; cursor:not-allowed; }
+  .qty-stepper .qty-value{
+    min-width:84px; text-align:center; font-family:'Space Mono', monospace; font-size:0.88rem; color:var(--pine-deep);
+  }
+
+  .riepilogo-box{ max-width:640px; }
+  .riepilogo-lista{ list-style:none; margin:16px 0; padding:0; }
+  .riepilogo-lista li{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    padding:12px 0; border-bottom:1px solid var(--line); font-size:0.9rem;
+  }
+  .riepilogo-lista li strong{ font-family:'Fraunces', serif; color:var(--pine-deep); white-space:nowrap; }
+  .riepilogo-famiglie{ font-size:0.85rem; color:#6b6552; margin-top:4px; }
+  .riepilogo-totale{ font-family:'Fraunces', serif; font-size:1.3rem; color:var(--pine-deep); margin-top:18px; }
+  .riepilogo-nota{ font-size:0.8rem; color:#6b6552; margin-top:8px; }
+  .riepilogo-campi{ display:flex; flex-wrap:wrap; gap:16px; margin-top:24px; }
+  .riepilogo-campo{ flex:1 1 220px; }
+  .riepilogo-campo label{ display:block; font-size:0.82rem; color:#6b6552; margin-bottom:6px; }
+  .riepilogo-campo input{
+    width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:2px;
+    font-family:inherit; font-size:0.92rem; background:var(--cream); color:inherit;
+  }
+  .cta.is-disabled{ opacity:0.4; pointer-events:none; }
+
+  #shop-sticky-bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:500;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    background:var(--pine-deep); color:#F6F1E6;
+    padding:14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    transform:translateY(100%); transition:transform 0.3s ease;
+  }
+  #shop-sticky-bar.is-visible{ transform:translateY(0); }
+  #shop-sticky-bar .shop-sticky-text{ font-size:0.92rem; }
+  #shop-sticky-bar .shop-sticky-btn{
+    background:var(--butter); color:#241E0F; border:none; border-radius:999px;
+    padding:11px 18px; font-family:'Space Mono', monospace; font-size:11.5px;
+    letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; white-space:nowrap;
+  }
+  @media(min-width:769px){
+    #shop-sticky-bar{ display:none; }
+  }
+  @media(max-width:768px){
+    /* Spazio riservato in modo permanente (nessun layout shift quando la barra appare/scompare):
+       il colore di sfondo resta quello del footer, non della pagina. */
+    .site-footer{ padding-bottom:106px; }
+  }
 </style>
 </head>
 <body>
@@ -83,42 +145,42 @@
     <p class="lede">Scegli, scrivici cosa desideri e ti confermiamo la disponibilità. Si paga e si ritira a El Malget.</p>
 
     <div class="product-grid">
-      <div class="product-card">
+      <div class="product-card" data-name="Casolét di Malga Bordolona" data-family="formaggi" data-unit-price="14" data-unit="kg" data-step="0.25" data-min="0.25" data-max="5" data-default="0.5">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654251/IMG_3012.jpg" data-srcset="https://res.cloudinary.com/ddf0kd8j/image/upload/w_500,c_limit,q_auto,f_auto/v1794654251/IMG_3012.jpg 500w, https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654251/IMG_3012.jpg 900w" data-sizes="(max-width: 760px) calc(100vw - 108px), 500px" alt="Uno spicchio di Casolét di Malga Bordolona" width="900" height="1200" decoding="async" fetchpriority="low">
         <noscript><img src="https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654251/IMG_3012.jpg" srcset="https://res.cloudinary.com/ddf0kd8j/image/upload/w_500,c_limit,q_auto,f_auto/v1794654251/IMG_3012.jpg 500w, https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654251/IMG_3012.jpg 900w" sizes="(max-width: 760px) calc(100vw - 108px), 500px" alt="Uno spicchio di Casolét di Malga Bordolona" width="900" height="1200" loading="lazy"></noscript>
         <h3>Casolét di Malga Bordolona</h3>
-        <p class="price">14 € al chilo</p>
+        <p class="price">14 € al chilo, a porzioni di circa 250 g</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Casol%C3%A9t%20di%20Malga%20Bordolona%20%2814%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget." class="cta" aria-label="Ordina su WhatsApp: Casolét di Malga Bordolona">Ordina su WhatsApp</a>
           <a href="mailto:info@amalgatrentino.com?subject=Ordine%20formaggi&body=Nome%20e%20cognome%3A%20...%20Prodotto%3A%20Casol%C3%A9t%20di%20Malga%20Bordolona.%20Peso%20in%20kg%3A%20...%20Ritiro%20a%20El%20Malget." class="cta dark" aria-label="Scrivi per ordinare: Casolét di Malga Bordolona">Scrivi</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Nostrano fresco di Malga Bordolona" data-family="formaggi" data-unit-price="14" data-unit="kg" data-step="0.25" data-min="0.25" data-max="5" data-default="0.5">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654252/IMG_3013.jpg" data-srcset="https://res.cloudinary.com/ddf0kd8j/image/upload/w_500,c_limit,q_auto,f_auto/v1794654252/IMG_3013.jpg 500w, https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654252/IMG_3013.jpg 900w" data-sizes="(max-width: 760px) calc(100vw - 108px), 500px" alt="Uno spicchio di Nostrano fresco di Malga Bordolona" width="900" height="1200" decoding="async" fetchpriority="low">
         <noscript><img src="https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654252/IMG_3013.jpg" srcset="https://res.cloudinary.com/ddf0kd8j/image/upload/w_500,c_limit,q_auto,f_auto/v1794654252/IMG_3013.jpg 500w, https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654252/IMG_3013.jpg 900w" sizes="(max-width: 760px) calc(100vw - 108px), 500px" alt="Uno spicchio di Nostrano fresco di Malga Bordolona" width="900" height="1200" loading="lazy"></noscript>
         <h3>Nostrano fresco di Malga Bordolona</h3>
-        <p class="price">14 € al chilo</p>
+        <p class="price">14 € al chilo, a porzioni di circa 250 g</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Nostrano%20fresco%20di%20Malga%20Bordolona%20%2814%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget." class="cta" aria-label="Ordina su WhatsApp: Nostrano fresco di Malga Bordolona">Ordina su WhatsApp</a>
           <a href="mailto:info@amalgatrentino.com?subject=Ordine%20formaggi&body=Nome%20e%20cognome%3A%20...%20Prodotto%3A%20Nostrano%20fresco%20di%20Malga%20Bordolona.%20Peso%20in%20kg%3A%20...%20Ritiro%20a%20El%20Malget." class="cta dark" aria-label="Scrivi per ordinare: Nostrano fresco di Malga Bordolona">Scrivi</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Nostrano di Malga Bordolona affinato nelle vinacce di Teroldego" data-family="formaggi" data-unit-price="16" data-unit="kg" data-step="0.25" data-min="0.25" data-max="5" data-default="0.5">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654254/IMG_3014.jpg" data-srcset="https://res.cloudinary.com/ddf0kd8j/image/upload/w_500,c_limit,q_auto,f_auto/v1794654254/IMG_3014.jpg 500w, https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654254/IMG_3014.jpg 900w" data-sizes="(max-width: 760px) calc(100vw - 108px), 500px" alt="Uno spicchio di Nostrano di Malga Bordolona con la crosta scura dell'affinatura nelle vinacce di Teroldego" width="900" height="1200" decoding="async" fetchpriority="low">
         <noscript><img src="https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654254/IMG_3014.jpg" srcset="https://res.cloudinary.com/ddf0kd8j/image/upload/w_500,c_limit,q_auto,f_auto/v1794654254/IMG_3014.jpg 500w, https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654254/IMG_3014.jpg 900w" sizes="(max-width: 760px) calc(100vw - 108px), 500px" alt="Uno spicchio di Nostrano di Malga Bordolona con la crosta scura dell'affinatura nelle vinacce di Teroldego" width="900" height="1200" loading="lazy"></noscript>
         <h3>Nostrano di Malga Bordolona<span class="novita">Novità</span></h3>
         <p class="sub">affinato 40 giorni nelle vinacce di Teroldego</p>
-        <p class="price">16 € al chilo</p>
+        <p class="price">16 € al chilo, a porzioni di circa 250 g</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Nostrano%20di%20Malga%20Bordolona%20affinato%2040%20giorni%20nelle%20vinacce%20di%20Teroldego%20%2816%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget." class="cta" aria-label="Ordina su WhatsApp: Nostrano di Malga Bordolona affinato nelle vinacce di Teroldego">Ordina su WhatsApp</a>
           <a href="mailto:info@amalgatrentino.com?subject=Ordine%20formaggi&body=Nome%20e%20cognome%3A%20...%20Prodotto%3A%20Nostrano%20di%20Malga%20Bordolona%2C%20affinato%2040%20giorni%20nelle%20vinacce%20di%20Teroldego.%20Peso%20in%20kg%3A%20...%20Ritiro%20a%20El%20Malget." class="cta dark" aria-label="Scrivi per ordinare: Nostrano di Malga Bordolona affinato nelle vinacce di Teroldego">Scrivi</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Nostrano stagionato di Malga Bordolona" data-family="formaggi" data-unit-price="18" data-unit="kg" data-step="0.25" data-min="0.25" data-max="5" data-default="0.5">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654256/IMG_3015.jpg" data-srcset="https://res.cloudinary.com/ddf0kd8j/image/upload/w_500,c_limit,q_auto,f_auto/v1794654256/IMG_3015.jpg 500w, https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654256/IMG_3015.jpg 900w" data-sizes="(max-width: 760px) calc(100vw - 108px), 500px" alt="Uno spicchio di Nostrano stagionato di Malga Bordolona, con l'occhiatura ben visibile" width="900" height="1200" decoding="async" fetchpriority="low">
         <noscript><img src="https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654256/IMG_3015.jpg" srcset="https://res.cloudinary.com/ddf0kd8j/image/upload/w_500,c_limit,q_auto,f_auto/v1794654256/IMG_3015.jpg 500w, https://res.cloudinary.com/ddf0kd8j/image/upload/w_900,c_limit,q_auto,f_auto/v1794654256/IMG_3015.jpg 900w" sizes="(max-width: 760px) calc(100vw - 108px), 500px" alt="Uno spicchio di Nostrano stagionato di Malga Bordolona, con l'occhiatura ben visibile" width="900" height="1200" loading="lazy"></noscript>
         <h3>Nostrano stagionato di Malga Bordolona</h3>
-        <p class="price">18 € al chilo</p>
+        <p class="price">18 € al chilo, a porzioni di circa 250 g</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Nostrano%20stagionato%20di%20Malga%20Bordolona%20%2818%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget." class="cta" aria-label="Ordina su WhatsApp: Nostrano stagionato di Malga Bordolona">Ordina su WhatsApp</a>
           <a href="mailto:info@amalgatrentino.com?subject=Ordine%20formaggi&body=Nome%20e%20cognome%3A%20...%20Prodotto%3A%20Nostrano%20stagionato%20di%20Malga%20Bordolona.%20Peso%20in%20kg%3A%20...%20Ritiro%20a%20El%20Malget." class="cta dark" aria-label="Scrivi per ordinare: Nostrano stagionato di Malga Bordolona">Scrivi</a>
@@ -162,57 +224,57 @@
     </div>
 
     <div class="product-grid">
-      <div class="product-card">
+      <div class="product-card" data-name="Pane con farina Tipo 1" data-family="pane" data-unit-price="7" data-unit="pezzi" data-step="1" data-min="1" data-max="5" data-default="1">
         <h3>Pane con farina Tipo 1</h3>
-        <p class="price">7 € al chilo</p>
+        <p class="price">7 € al chilo, si acquista intero (circa 1 kg)</p>
         <p style="margin-top:4px; font-size:0.78rem; color:#6b6552;">Allergeni: 1</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Pane%20con%20farina%20Tipo%201%20%287%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget.%20Giorno%3A%20___." class="cta" aria-label="Ordina su WhatsApp: Pane con farina Tipo 1">Ordina su WhatsApp</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Pane integrale" data-family="pane" data-unit-price="7" data-unit="pezzi" data-step="1" data-min="1" data-max="5" data-default="1">
         <h3>Pane integrale</h3>
-        <p class="price">7 € al chilo</p>
+        <p class="price">7 € al chilo, si acquista intero (circa 1 kg)</p>
         <p style="margin-top:4px; font-size:0.78rem; color:#6b6552;">Allergeni: 1</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Pane%20integrale%20%287%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget.%20Giorno%3A%20___." class="cta" aria-label="Ordina su WhatsApp: Pane integrale">Ordina su WhatsApp</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Pane di segale con noci e uvetta" data-family="pane" data-unit-price="7" data-unit="pezzi" data-step="1" data-min="1" data-max="5" data-default="1">
         <h3>Pane di segale con noci e uvetta</h3>
-        <p class="price">7 € al chilo</p>
+        <p class="price">7 € al chilo, si acquista intero (circa 1 kg)</p>
         <p style="margin-top:4px; font-size:0.78rem; color:#6b6552;">Allergeni: 1 · 8</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Pane%20di%20segale%20con%20noci%20e%20uvetta%20%287%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget.%20Giorno%3A%20___." class="cta" aria-label="Ordina su WhatsApp: Pane di segale con noci e uvetta">Ordina su WhatsApp</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Focaccia con olio al rosmarino e sale" data-family="focacce" data-unit-price="14" data-unit="kg" data-step="0.25" data-min="0.25" data-max="5" data-default="0.5">
         <h3>Focaccia con olio al rosmarino e sale</h3>
-        <p class="price">14 € al chilo</p>
+        <p class="price">14 € al chilo, a porzioni di circa 250 g</p>
         <p style="margin-top:4px; font-size:0.78rem; color:#6b6552;">Allergeni: 1</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Focaccia%20con%20olio%20al%20rosmarino%20e%20sale%20%2814%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget.%20Giorno%3A%20___." class="cta" aria-label="Ordina su WhatsApp: Focaccia con olio al rosmarino e sale">Ordina su WhatsApp</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Focaccia con pomodorini confit" data-family="focacce" data-unit-price="14" data-unit="kg" data-step="0.25" data-min="0.25" data-max="5" data-default="0.5">
         <h3>Focaccia con pomodorini confit</h3>
-        <p class="price">14 € al chilo</p>
+        <p class="price">14 € al chilo, a porzioni di circa 250 g</p>
         <p style="margin-top:4px; font-size:0.78rem; color:#6b6552;">Allergeni: 1</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Focaccia%20con%20pomodorini%20confit%20%2814%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget.%20Giorno%3A%20___." class="cta" aria-label="Ordina su WhatsApp: Focaccia con pomodorini confit">Ordina su WhatsApp</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Focaccia con carciofi sott'olio" data-family="focacce" data-unit-price="14" data-unit="kg" data-step="0.25" data-min="0.25" data-max="5" data-default="0.5">
         <h3>Focaccia con carciofi sott'olio</h3>
-        <p class="price">14 € al chilo</p>
+        <p class="price">14 € al chilo, a porzioni di circa 250 g</p>
         <p style="margin-top:4px; font-size:0.78rem; color:#6b6552;">Allergeni: 1</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Focaccia%20con%20carciofi%20sott'olio%20%2814%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget.%20Giorno%3A%20___." class="cta" aria-label="Ordina su WhatsApp: Focaccia con carciofi sott'olio">Ordina su WhatsApp</a>
         </div>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-name="Focaccia con olive" data-family="focacce" data-unit-price="14" data-unit="kg" data-step="0.25" data-min="0.25" data-max="5" data-default="0.5">
         <h3>Focaccia con olive</h3>
-        <p class="price">14 € al chilo</p>
+        <p class="price">14 € al chilo, a porzioni di circa 250 g</p>
         <p style="margin-top:4px; font-size:0.78rem; color:#6b6552;">Allergeni: 1</p>
         <div class="cta-row">
           <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20ordinare%3A%20Focaccia%20con%20olive%20%2814%20%E2%82%AC%20al%20chilo%29.%20Peso%20in%20kg%3A%20___.%20Ritiro%20a%20El%20Malget.%20Giorno%3A%20___." class="cta" aria-label="Ordina su WhatsApp: Focaccia con olive">Ordina su WhatsApp</a>
@@ -235,6 +297,294 @@
   })();
 </script>
 
+<section class="section gsap-reveal" id="riepilogo-ordine" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Il tuo ordine</span>
+    <h2>Riepilogo</h2>
+
+    <div class="riepilogo-box">
+      <div aria-live="polite">
+        <p id="riepilogo-vuoto">Seleziona almeno un prodotto per vedere il riepilogo.</p>
+        <ul id="riepilogo-lista" class="riepilogo-lista" hidden></ul>
+        <p id="riepilogo-famiglie" class="riepilogo-famiglie" hidden></p>
+        <p id="riepilogo-totale" class="riepilogo-totale" hidden></p>
+      </div>
+      <p class="riepilogo-nota">Totale indicativo, da pagare al ritiro a El Malget. Il prezzo esatto si definisce al ritiro, sul peso reale.</p>
+
+      <div class="riepilogo-campi">
+        <div class="riepilogo-campo">
+          <label for="riepilogo-nome">Nome</label>
+          <input type="text" id="riepilogo-nome" autocomplete="name">
+        </div>
+        <div class="riepilogo-campo">
+          <label for="riepilogo-giorno">Giorno desiderato per il ritiro</label>
+          <input type="text" id="riepilogo-giorno">
+        </div>
+      </div>
+      <p class="riepilogo-nota">Ritiro a El Malget, a orario da concordare. Pane e focacce: tutti i giorni tranne il lunedì.</p>
+
+      <div class="cta-row" style="margin-top:20px;">
+        <a id="riepilogo-whatsapp" class="cta dark" target="_blank" rel="noopener" aria-label="Invia l'ordine su WhatsApp" aria-disabled="true" tabindex="-1">Invia l'ordine su WhatsApp</a>
+        <a id="riepilogo-email" class="cta ghost" aria-label="Oppure invia l'ordine per email" aria-disabled="true" tabindex="-1">Oppure invia per email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="shop-sticky-bar" hidden>
+  <span class="shop-sticky-text" id="shop-sticky-text"></span>
+  <button type="button" class="shop-sticky-btn" id="shop-sticky-btn">Vai al riepilogo</button>
+</div>
+
+<script>
+  (function () {
+    var WA_NUMBER = '393381783221';
+    var EMAIL_ADDRESS = 'info@amalgatrentino.com';
+
+    function round2(n) { return Math.round(n * 100) / 100; }
+    function formatNum(n) { return round2(n).toFixed(2).replace('.', ','); }
+    function qtyLabel(value, unit) {
+      if (unit === 'pezzi') {
+        return value + (value === 1 ? ' pezzo' : ' pezzi');
+      }
+      return formatNum(value) + ' kg';
+    }
+    function priceLabel(price) { return price + ' € al chilo'; }
+    function encodeForLink(text) {
+      return encodeURIComponent(text).replace(/\(/g, '%28').replace(/\)/g, '%29');
+    }
+    function isVisible(el) {
+      return !!(el && el.offsetParent !== null);
+    }
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card[data-unit-price]'));
+    var state = [];
+    var uid = 0;
+
+    var riepilogoSection = document.getElementById('riepilogo-ordine');
+    var vuotoMsg = document.getElementById('riepilogo-vuoto');
+    var lista = document.getElementById('riepilogo-lista');
+    var famiglieEl = document.getElementById('riepilogo-famiglie');
+    var totaleEl = document.getElementById('riepilogo-totale');
+    var btnWa = document.getElementById('riepilogo-whatsapp');
+    var btnEmail = document.getElementById('riepilogo-email');
+    var nomeInput = document.getElementById('riepilogo-nome');
+    var giornoInput = document.getElementById('riepilogo-giorno');
+    var stickyBar = document.getElementById('shop-sticky-bar');
+    var stickyText = document.getElementById('shop-sticky-text');
+    var stickyBtn = document.getElementById('shop-sticky-btn');
+
+    cards.forEach(function (card) {
+      uid++;
+      var unitPrice = parseFloat(card.dataset.unitPrice);
+      var unit = card.dataset.unit;
+      var step = parseFloat(card.dataset.step);
+      var min = parseFloat(card.dataset.min);
+      var max = parseFloat(card.dataset.max);
+      var defaultQty = parseFloat(card.dataset.default);
+      var family = card.dataset.family;
+      var name = card.dataset.name;
+
+      var ctaRow = card.querySelector('.cta-row');
+
+      var wrap = document.createElement('div');
+      wrap.className = 'order-controls';
+
+      var checkId = 'order-check-' + uid;
+      var stepperId = 'qty-stepper-' + uid;
+
+      var label = document.createElement('label');
+      label.className = 'order-check';
+      label.setAttribute('for', checkId);
+
+      var checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = checkId;
+      checkbox.className = 'order-checkbox';
+      checkbox.setAttribute('aria-controls', stepperId);
+
+      var checkText = document.createElement('span');
+      checkText.textContent = 'Aggiungi all\'ordine';
+
+      label.appendChild(checkbox);
+      label.appendChild(checkText);
+
+      var stepper = document.createElement('div');
+      stepper.className = 'qty-stepper';
+      stepper.id = stepperId;
+      stepper.hidden = true;
+
+      var minusBtn = document.createElement('button');
+      minusBtn.type = 'button';
+      minusBtn.className = 'qty-btn qty-minus';
+      minusBtn.setAttribute('aria-label', 'Diminuisci quantità');
+      minusBtn.textContent = '−';
+
+      var output = document.createElement('output');
+      output.className = 'qty-value';
+      output.setAttribute('for', checkId);
+
+      var plusBtn = document.createElement('button');
+      plusBtn.type = 'button';
+      plusBtn.className = 'qty-btn qty-plus';
+      plusBtn.setAttribute('aria-label', 'Aumenta quantità');
+      plusBtn.textContent = '+';
+
+      stepper.appendChild(minusBtn);
+      stepper.appendChild(output);
+      stepper.appendChild(plusBtn);
+
+      wrap.appendChild(label);
+      wrap.appendChild(stepper);
+
+      if (ctaRow && ctaRow.parentNode) {
+        ctaRow.parentNode.insertBefore(wrap, ctaRow);
+      } else {
+        card.appendChild(wrap);
+      }
+
+      var entry = {
+        card: card, checkbox: checkbox,
+        qty: defaultQty, unitPrice: unitPrice, unit: unit, step: step, min: min, max: max,
+        family: family, name: name, checked: false
+      };
+
+      function renderQty() {
+        output.textContent = qtyLabel(round2(entry.qty), unit);
+        minusBtn.disabled = entry.qty <= min + 1e-9;
+        plusBtn.disabled = entry.qty >= max - 1e-9;
+      }
+      renderQty();
+
+      checkbox.addEventListener('change', function () {
+        entry.checked = checkbox.checked;
+        stepper.hidden = !checkbox.checked;
+        update();
+      });
+      minusBtn.addEventListener('click', function () {
+        entry.qty = Math.max(min, round2(entry.qty - step));
+        renderQty();
+        update();
+      });
+      plusBtn.addEventListener('click', function () {
+        entry.qty = Math.min(max, round2(entry.qty + step));
+        renderQty();
+        update();
+      });
+
+      state.push(entry);
+    });
+
+    function buildMessage(selected, totale) {
+      var lines = [];
+      lines.push('Buongiorno, vorrei ordinare:');
+      selected.forEach(function (e) {
+        var importo = round2(e.unitPrice * e.qty);
+        lines.push('- ' + e.name + ': ' + qtyLabel(round2(e.qty), e.unit) + ' (' + priceLabel(e.unitPrice) + ') = ' + formatNum(importo) + ' €');
+      });
+      lines.push('Totale indicativo: ' + formatNum(totale) + ' €.');
+      lines.push('Pagamento e ritiro a El Malget, prezzo esatto al ritiro.');
+      lines.push('Giorno: ' + (giornoInput.value.trim() || '___') + '.');
+      lines.push('Nome: ' + (nomeInput.value.trim() || '___') + '.');
+      return lines.join('\n');
+    }
+
+    function setLinksDisabled(disabled) {
+      [btnWa, btnEmail].forEach(function (btn) {
+        if (disabled) {
+          btn.removeAttribute('href');
+          btn.setAttribute('aria-disabled', 'true');
+          btn.tabIndex = -1;
+          btn.classList.add('is-disabled');
+        } else {
+          btn.removeAttribute('aria-disabled');
+          btn.removeAttribute('tabindex');
+          btn.classList.remove('is-disabled');
+        }
+      });
+    }
+
+    function update() {
+      riepilogoSection.hidden = false;
+
+      var selected = state.filter(function (e) { return e.checked && isVisible(e.card); });
+
+      lista.innerHTML = '';
+      var totale = 0;
+      var famTotals = { formaggi: 0, focacce: 0, pane: 0 };
+
+      selected.forEach(function (e) {
+        var importo = round2(e.unitPrice * e.qty);
+        totale += importo;
+        famTotals[e.family] = round2(famTotals[e.family] + e.qty);
+
+        var li = document.createElement('li');
+        var left = document.createElement('span');
+        left.textContent = e.name + ' — ' + qtyLabel(round2(e.qty), e.unit) + ' (' + priceLabel(e.unitPrice) + ')';
+        var right = document.createElement('strong');
+        right.textContent = formatNum(importo) + ' €';
+        li.appendChild(left);
+        li.appendChild(right);
+        lista.appendChild(li);
+      });
+      totale = round2(totale);
+
+      if (selected.length === 0) {
+        vuotoMsg.hidden = false;
+        lista.hidden = true;
+        famiglieEl.hidden = true;
+        totaleEl.hidden = true;
+        setLinksDisabled(true);
+        if (stickyBar) stickyBar.classList.remove('is-visible');
+      } else {
+        vuotoMsg.hidden = true;
+        lista.hidden = false;
+
+        var famParts = [];
+        if (famTotals.formaggi > 0) famParts.push('Formaggi: ' + qtyLabel(famTotals.formaggi, 'kg'));
+        if (famTotals.focacce > 0) famParts.push('Focacce: ' + qtyLabel(famTotals.focacce, 'kg'));
+        if (famTotals.pane > 0) famParts.push('Pane: ' + qtyLabel(famTotals.pane, 'pezzi'));
+        famiglieEl.textContent = famParts.join(' · ');
+        famiglieEl.hidden = famParts.length === 0;
+
+        totaleEl.textContent = 'Totale indicativo: ' + formatNum(totale) + ' €';
+        totaleEl.hidden = false;
+
+        setLinksDisabled(false);
+        var text = buildMessage(selected, totale);
+        var encoded = encodeForLink(text);
+        btnWa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encoded;
+        btnEmail.href = 'mailto:' + EMAIL_ADDRESS + '?subject=' + encodeForLink('Ordine dallo shop') + '&body=' + encoded;
+
+        if (stickyBar) {
+          stickyText.textContent = selected.length + (selected.length === 1 ? ' prodotto' : ' prodotti') + ' · ' + formatNum(totale) + ' €';
+          if (window.matchMedia('(max-width: 768px)').matches) {
+            stickyBar.classList.add('is-visible');
+          }
+        }
+      }
+    }
+
+    nomeInput.addEventListener('input', update);
+    giornoInput.addEventListener('input', update);
+
+    if (stickyBtn) {
+      stickyBtn.addEventListener('click', function () {
+        riepilogoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var heading = riepilogoSection.querySelector('h2');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1');
+          heading.focus();
+        }
+      });
+    }
+
+    if (stickyBar) stickyBar.hidden = false;
+
+    update();
+  })();
+</script>
+
 <section class="section dark gsap-reveal" id="come-funziona">
   <div class="wrap">
     <span class="eyebrow on-dark">Come funziona</span>
@@ -248,7 +598,7 @@
       <div class="trio-item">
         <span class="num" style="font-family:'Space Mono', monospace; font-size:12px; color:var(--butter);">02</span>
         <h3>Scrivici</h3>
-        <p>Mandaci un messaggio su WhatsApp o via email con il prodotto scelto: ti confermiamo la disponibilità.</p>
+        <p>Seleziona i prodotti, controlla il riepilogo e invia l'ordine su WhatsApp o via email: ti confermiamo la disponibilità.</p>
       </div>
       <div class="trio-item">
         <span class="num" style="font-family:'Space Mono', monospace; font-size:12px; color:var(--butter);">03</span>
@@ -304,6 +654,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="scroll-amalga.js"></script>
+<script src="scroll-amalga.js?v=2026-12-04"></script>
 </body>
 </html>
