@@ -82,6 +82,16 @@
   }
   .cta.is-disabled{ opacity:0.4; pointer-events:none; }
 
+  /* Variante di .cta.ghost per sfondi chiari (il riepilogo non è su una
+     sezione .dark): .cta.ghost ha testo quasi bianco, pensato per sfondi
+     scuri, e sarebbe invisibile qui. */
+  .cta.ghost-light{
+    display:inline-flex; align-items:center; gap:8px;
+    background:transparent; color:var(--pine-deep); border:1px solid var(--line);
+  }
+  .cta.ghost-light:hover{ border-color:var(--pine-deep); background:rgba(27,46,33,0.05); }
+  .cta.ghost-light svg{ width:16px; height:16px; flex-shrink:0; }
+
   #shop-sticky-bar{
     position:fixed; left:0; right:0; bottom:0; z-index:500;
     display:flex; align-items:center; justify-content:space-between; gap:14px;
@@ -334,7 +344,7 @@
 
       <div class="cta-row" style="margin-top:20px;">
         <a id="riepilogo-whatsapp" class="cta dark" target="_blank" rel="noopener" aria-label="Invia l'ordine su WhatsApp" aria-disabled="true" tabindex="-1">Invia l'ordine su WhatsApp</a>
-        <a id="riepilogo-email" class="cta ghost" aria-label="Oppure invia l'ordine per email" aria-disabled="true" tabindex="-1">Oppure invia per email</a>
+        <a id="riepilogo-email" class="cta ghost-light" aria-label="Invia l'ordine per e-mail a info@amalgatrentino.com" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>Invia per e-mail</a>
       </div>
     </div>
   </div>
