@@ -770,7 +770,7 @@
       <div class="shop-popup-hero">
         <p class="shop-popup-eyebrow">Lo shop di AMALGA</p>
         <h2 id="shop-popup-title" class="shop-popup-title">Nello shop, per Natale</h2>
-        <p class="shop-popup-teaser">I nostri formaggi e, fino al 17 dicembre, il pane e le focacce di casa. Si ordina su WhatsApp e si ritira a El Malget.</p>
+        <p class="shop-popup-teaser" id="shop-popup-teaser">I nostri formaggi e, fino al 17 dicembre, i biscotti di Natale, il pane e le focacce di casa. Si ordina su WhatsApp e si ritira a El Malget.</p>
 
         <svg viewBox="0 0 400 40" preserveAspectRatio="none">
           <path d="M0,40 L0,26 L60,10 L110,28 L170,4 L230,24 L290,12 L340,30 L400,18 L400,40 Z" fill="#D6A23F" opacity="0.25"/>
@@ -783,6 +783,7 @@
           <li>Nostrano fresco di Malga Bordolona</li>
           <li>Nostrano di Malga Bordolona</li>
           <li>Nostrano stagionato di Malga Bordolona</li>
+          <li class="shop-popup-list-note" id="shop-popup-biscotti">Cinque varietà di biscotti di Natale (5 € a confezione da 200 g)</li>
           <li class="shop-popup-list-note" id="shop-popup-pane">Pane di casa e focacce (fino al 17 dicembre)</li>
         </ul>
 
@@ -820,11 +821,16 @@
       }
     }
 
-    // La riga del pane sparisce da sola dopo il 17 dicembre; il resto del pop-up resta invariato.
+    // Le righe di pane e biscotti spariscono da sole dopo il 17 dicembre (stessa
+    // scadenza degli ordini in shop.html); il resto del pop-up resta invariato.
     var PANE_FINE = new Date('2026-12-17T23:59:59+01:00');
     if (new Date() > PANE_FINE) {
       var paneRiga = document.getElementById('shop-popup-pane');
       if (paneRiga) paneRiga.hidden = true;
+      var biscottiRiga = document.getElementById('shop-popup-biscotti');
+      if (biscottiRiga) biscottiRiga.hidden = true;
+      var teaser = document.getElementById('shop-popup-teaser');
+      if (teaser) teaser.textContent = 'I nostri formaggi, nello shop. Si ordina su WhatsApp e si ritira a El Malget.';
     }
 
     var SHOP_POPUP_START = new Date('2026-12-04T00:00:00+01:00');
