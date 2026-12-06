@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menù dell'Immacolata, 8 dicembre · AMALGA</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+  // Controllo sincrono, prima che la pagina venga disegnata: niente lampo
+  // di contenuto scaduto o di contenuto attivo oltre la scadenza.
+  var MENU_FINE = new Date('2026-12-08T23:59:59+01:00');
+  document.documentElement.className = (new Date() > MENU_FINE) ? 'scaduto' : 'attivo';
+</script>
+<style>
+  html.scaduto .immacolata-contenuto{ display:none; }
+  html:not(.scaduto) .immacolata-scaduto{ display:none; }
+
+  .immacolata-section{ padding:72px 0 96px; }
+  .immacolata-wrap{ max-width:600px; margin:0 auto; padding:0 28px; text-align:center; }
+
+  .immacolata-wrap h1{
+    font-size:clamp(1.9rem, 7vw, 2.6rem);
+    color:var(--pine-deep);
+    line-height:1.08;
+    margin-top:10px;
+  }
+  .immacolata-filetto{
+    width:64px; height:3px; margin:22px auto; background:var(--butter); border:none;
+  }
+  .immacolata-prezzo{
+    font-family:'Fraunces', serif; font-size:1.3rem; color:var(--pine-deep); margin-top:4px;
+  }
+
+  .immacolata-piatti{ list-style:none; margin:32px 0 0; padding:0; text-align:left; }
+  .immacolata-piatti li{
+    padding:18px 0; border-top:1px solid var(--line);
+  }
+  .immacolata-piatti li:last-child{ border-bottom:1px solid var(--line); }
+  .immacolata-piatti .portata{
+    display:block; font-family:'Space Mono', monospace; font-size:11.5px;
+    letter-spacing:0.14em; text-transform:uppercase; color:var(--clay-text); margin-bottom:6px;
+  }
+  .immacolata-piatti .piatto{ font-size:1.02rem; color:var(--ink, #2B2A22); }
+  .immacolata-piatti .codici{
+    display:block; font-size:0.82rem; color:#6b6552; margin-top:6px;
+  }
+
+  .immacolata-legenda{
+    font-size:0.8rem; color:#6b6552; text-align:left; margin-top:28px; line-height:1.6;
+  }
+
+  .immacolata-prenota{
+    margin-top:32px; font-size:0.98rem; color:#544f3f;
+  }
+  .immacolata-prenota a{ color:var(--clay-text); text-decoration:underline; }
+
+  .cta.ghost-light{
+    display:inline-block;
+    background:transparent; color:var(--pine-deep); border:1px solid var(--line);
+  }
+  .cta.ghost-light:hover{ border-color:var(--pine-deep); background:rgba(27,46,33,0.05); }
+
+  .immacolata-scaduto{ padding-top:40px; }
+  .immacolata-scaduto h1{ font-size:clamp(1.6rem, 6vw, 2.1rem); color:var(--pine-deep); }
+  .immacolata-scaduto p{ margin-top:16px; color:#544f3f; font-size:1rem; }
+  .immacolata-scaduto-sub{
+    font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:0.18em;
+    text-transform:uppercase; color:var(--clay-text); font-weight:400; margin-top:28px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="bar">
+    <a href="index.html" class="wordmark"><img src="amalga-logo-pine-s.png" alt="AMALGA" class="logo-img" width="303" height="72"></a>
+    <button class="nav-toggle" aria-expanded="false">Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="el-malget.html">El Malget</a>
+      <a href="malga-bordolona.html">Malga Bordolona</a>
+      <a href="malga-bordolona-alta.html">Bordolona Alta</a>
+      <a href="chi-siamo.html">Chi siamo</a>
+      <a href="shop.html">Shop</a>
+      <a href="prenotazioni.html" class="nav-cta">Prenota</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="immacolata-section">
+    <div class="immacolata-wrap">
+
+      <div class="immacolata-scaduto">
+        <h1>Il menù dell'Immacolata non è più disponibile.</h1>
+        <p>L'evento di martedì 8 dicembre a El Malget è concluso. Scopri il resto di AMALGA o scrivici per le prossime occasioni.</p>
+        <h2 class="immacolata-scaduto-sub">Continua a scoprire AMALGA</h2>
+        <div class="cta-row" style="justify-content:center; margin-top:24px;">
+          <a href="index.html" class="cta">Vai alla home</a>
+          <a href="el-malget.html" class="cta ghost-light">Scopri El Malget</a>
+        </div>
+      </div>
+
+      <div class="immacolata-contenuto">
+        <span class="eyebrow">A El Malget · martedì 8 dicembre</span>
+        <h1>Menù dell'Immacolata</h1>
+        <hr class="immacolata-filetto">
+        <p class="immacolata-prezzo">50 € a persona</p>
+
+        <ul class="immacolata-piatti">
+          <li>
+            <h2 class="portata">Antipasto</h2>
+            <span class="piatto">Trippa di vaccina, cipolla e fondo di vitello</span>
+            <span class="codici">(1 · 12)</span>
+          </li>
+          <li>
+            <h2 class="portata">Primo</h2>
+            <span class="piatto">Plin di zucca, fonduta di Nostrano di Malga Bordolona e funghi di bosco</span>
+            <span class="codici">(1 · 3 · 7 · 8 · 9 · 12)</span>
+          </li>
+          <li>
+            <h2 class="portata">Secondo</h2>
+            <span class="piatto">Cappello del prete di manzo brasato, olio, acciughe e capperi, il suo fondo e cicoria saltata in padella</span>
+            <span class="codici">(4 · 12)</span>
+          </li>
+          <li>
+            <h2 class="portata">Dolce</h2>
+            <span class="piatto">Torta di pere e cioccolato con panna montata</span>
+            <span class="codici">(1 · 3 · 7 · 8 · 12)</span>
+          </li>
+        </ul>
+
+        <p class="immacolata-legenda">Allergeni: 1 cereali con glutine · 2 crostacei · 3 uova · 4 pesce · 5 arachidi · 6 soia · 7 latte · 8 frutta a guscio · 9 sedano · 10 senape · 11 sesamo · 12 anidride solforosa e solfiti · 13 lupini · 14 molluschi. Siete pregati di comunicare in anticipo allergie e intolleranze: per qualsiasi informazione rivolgetevi allo staff.</p>
+
+        <p class="immacolata-prenota">Aperti a pranzo dalle 12:00 e a cena dalle 19:00. Meglio prenotare: Katia <a href="tel:+393381783221">+39 338 178 3221</a>, anche su <a href="https://wa.me/393381783221" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp al 338 178 3221">WhatsApp</a>.</p>
+
+        <div class="cta-row" style="justify-content:center; margin-top:28px;">
+          <a href="Menu/Menu%20Immacolata%202026.pdf" target="_blank" rel="noopener" class="cta ghost-light" aria-label="Scarica il PDF del menù dell'Immacolata, si apre in una nuova scheda">Scarica il PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="amalga-logo-cream-s.png" alt="AMALGA" class="footer-logo-img" width="381" height="90" loading="lazy" decoding="async">
+        <p class="footer-tagline">Tre malghe, tre quote, un'unica famiglia. Val di Non, Trentino.</p>
+        <p class="footer-address">Azienda Agricola dell'Alpe S.S. — Via di Campo 24 - 38019 Ville d'Anaunia (TN)</p>
+        <p class="footer-address">C.F. e P.IVA 02601030220</p>
+      </div>
+      <div>
+        <h3>El Malget</h3>
+        <p>Malga Pradedont, 38019 Ville d'Anaunia (TN)</p>
+        <a href="tel:+393381783221">Katia: +39 338 178 3221</a>
+        <a href="mailto:info@amalgatrentino.com">info@amalgatrentino.com</a>
+        <a href="https://wa.me/393381783221?text=Buongiorno%2C%20vorrei%20prenotare%20a%20El%20Malget.%20Data%3A%20%E2%80%A6%20Persone%3A%20%E2%80%A6" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp al 338 178 3221">Scrivici su WhatsApp</a>
+      </div>
+      <div>
+        <h3>Malga Bordolona</h3>
+        <p>Loc. Malga Bordolona, 38020 Bresimo (TN)</p>
+        <a href="https://wa.me/393483695792">Whatsapp Luca: +39 348 369 5792</a>
+        <a href="mailto:info@amalgatrentino.com">info@amalgatrentino.com</a>
+      </div>
+      <div>
+        <h3>Malga Bordolona Alta</h3>
+        <p>Località Malga Bordolona Alta, 38020 Bresimo (TN)</p>
+        <a href="mailto:info@amalgatrentino.com">info@amalgatrentino.com</a>
+        <a href="https://wa.me/393483695792">Whatsapp Luca: +39 348 369 5792</a>
+      </div>
+      <div>
+        <h3>Seguici</h3>
+        <a href="https://www.instagram.com/amalgatrentino/">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61591222905291">Facebook</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Amalga Trentino</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="cookie-policy.html">Cookie Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Toggle del menu mobile (stesso comportamento di script.js, inline
+  // per non caricare il resto del file su una pagina temporanea e leggera).
+  (function(){
+    var btn = document.querySelector('.nav-toggle');
+    var links = document.querySelector('.nav-links');
+    if(!btn || !links) return;
+    btn.addEventListener('click', function(){
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Chiudi' : 'Menu';
+    });
+  })();
+</script>
+</body>
+</html>
