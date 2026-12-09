@@ -610,7 +610,7 @@
   })();
 </script>
 
-<!-- POP-UP SHOP — promuove tutti i prodotti in vendita nello shop (formaggi, pane e focacce). Attivo dal 4 dicembre 2026 al 6 gennaio 2027, una sola volta per visitatore. Chiave shop-popup-seen, indipendente dagli altri pop-up. Ha la precedenza sul pop-up delle feste: va posizionato PRIMA nel documento così da rivendicare __popupClaimed per primo quando è nella sua finestra. La riga del pane sparisce da sola dopo il 17 dicembre, il resto del pop-up resta. -->
+<!-- POP-UP SHOP — promuove tutti i prodotti in vendita nello shop (formaggi, pane e focacce). Attivo dal 4 dicembre 2026 al 6 gennaio 2027, una sola volta per visitatore. Chiave shop-popup-seen, indipendente dagli altri pop-up. Ha la precedenza sul pop-up delle feste: va posizionato PRIMA nel documento così da rivendicare __popupClaimed per primo quando è nella sua finestra. La riga del pane sparisce da sola dopo il 16 dicembre, il resto del pop-up resta. -->
 <style>
   #shop-popup-root {
     --radius: 20px;
@@ -770,7 +770,7 @@
       <div class="shop-popup-hero">
         <p class="shop-popup-eyebrow">Lo shop di AMALGA</p>
         <h2 id="shop-popup-title" class="shop-popup-title">Nello shop, per Natale</h2>
-        <p class="shop-popup-teaser" id="shop-popup-teaser">I nostri formaggi e, fino al 17 dicembre, i biscotti di Natale, il pane e le focacce di casa. Si ordina su WhatsApp e si ritira a El Malget.</p>
+        <p class="shop-popup-teaser" id="shop-popup-teaser">I nostri formaggi e, fino al 16 dicembre, i biscotti di Natale, il pane e le focacce di casa. Si ordina su WhatsApp e si ritira a El Malget.</p>
 
         <svg viewBox="0 0 400 40" preserveAspectRatio="none">
           <path d="M0,40 L0,26 L60,10 L110,28 L170,4 L230,24 L290,12 L340,30 L400,18 L400,40 Z" fill="#D6A23F" opacity="0.25"/>
@@ -784,7 +784,7 @@
           <li>Nostrano di Malga Bordolona</li>
           <li>Nostrano stagionato di Malga Bordolona</li>
           <li class="shop-popup-list-note" id="shop-popup-biscotti">Cinque varietà di biscotti di Natale (5 € a confezione da 200 g)</li>
-          <li class="shop-popup-list-note" id="shop-popup-pane">Pane di casa e focacce (fino al 17 dicembre)</li>
+          <li class="shop-popup-list-note" id="shop-popup-pane">Pane di casa e focacce (fino al 16 dicembre)</li>
         </ul>
 
         <div class="shop-popup-actions">
@@ -821,9 +821,9 @@
       }
     }
 
-    // Le righe di pane e biscotti spariscono da sole dopo il 17 dicembre (stessa
+    // Le righe di pane e biscotti spariscono da sole dopo il 16 dicembre (stessa
     // scadenza degli ordini in shop.html); il resto del pop-up resta invariato.
-    var PANE_FINE = new Date('2026-12-17T23:59:59+01:00');
+    var PANE_FINE = new Date('2026-12-16T23:59:59+01:00');
     if (new Date() > PANE_FINE) {
       var paneRiga = document.getElementById('shop-popup-pane');
       if (paneRiga) paneRiga.hidden = true;
