@@ -874,8 +874,17 @@
     var SHOP_POPUP_START = new Date('2026-12-04T00:00:00+01:00');
     var SHOP_POPUP_END = new Date('2027-01-06T23:59:59+01:00');
 
+    // Dal 15 al 24 dicembre il pop-up delle feste ha la precedenza su questo,
+    // per chi non l'ha ancora visto (stessa finestra di feste-popup).
+    var FESTE_PRECEDENZA_START = new Date('2026-12-15T00:00:00+01:00');
+    var FESTE_PRECEDENZA_END = new Date('2026-12-24T23:59:59+01:00');
     var now = new Date();
-    if (now >= SHOP_POPUP_START && now <= SHOP_POPUP_END && !alreadySeen && !window.__popupClaimed) {
+    var festeHaPrecedenza = false;
+    try {
+      festeHaPrecedenza = now >= FESTE_PRECEDENZA_START && now <= FESTE_PRECEDENZA_END && !localStorage.getItem('feste-popup-seen');
+    } catch (e) {}
+
+    if (now >= SHOP_POPUP_START && now <= SHOP_POPUP_END && !alreadySeen && !window.__popupClaimed && !festeHaPrecedenza) {
       window.__popupClaimed = 'shop';
       setTimeout(openPopup, 2500);
     }
