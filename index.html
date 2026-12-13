@@ -65,8 +65,23 @@
     font-size:clamp(2.6rem, 7vw, 5rem); line-height:1.02; color:#FBF7EE; max-width:16ch;
   }
   .home-hero .sub{max-width:540px; margin-top:22px; font-size:1.06rem; font-weight:300; color:#EDE7D8;}
-  .home-hero-note{margin-top:12px; font-size:0.82rem; color:#C6C2AC; max-width:540px;}
-  .home-hero-note a{color:var(--butter); text-decoration:underline;}
+  .home-hero-note{margin-top:16px;}
+  .home-hero-note a{
+    display:inline-flex; align-items:center; gap:10px;
+    max-width:540px;
+    background:var(--cream); color:var(--pine-deep);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:13px 18px;
+    font-size:1rem; line-height:1.35; font-weight:400;
+    text-decoration:none;
+    transition:transform 0.25s ease, background 0.25s ease;
+  }
+  .home-hero-note a:hover{background:#FFFDF7; transform:translateY(-2px);}
+  .home-hero-note a .arrow{font-size:1.1rem; flex-shrink:0;}
+  @media(max-width:480px){
+    .home-hero-note a{padding:12px 16px; gap:8px;}
+  }
   .home-hero .actions{margin-top:36px;}
 
   .thesis-block{padding:100px 0 40px;}
@@ -103,7 +118,7 @@
   <div class="home-hero-content">
     <span class="eyebrow on-dark">Val di Non · Trentino</span>
     <h1>Tre malghe, tre quote, un'unica famiglia.</h1>
-    <p class="home-hero-note"><a href="shop.html#negozio">Il negozio di El Malget è aperto dalle 9:00 alle 19:00, nei giorni di apertura del ristorante.</a></p>
+    <p class="home-hero-note"><a href="shop.html#negozio">Il negozio di El Malget è aperto dalle 9:00 alle 19:00, nei giorni di apertura del ristorante. <span class="arrow" aria-hidden="true">→</span></a></p>
     <p class="sub">AMALGA è il filo bianco di latte che unisce il gregge e il lavoro del casaro con l'accoglienza autentica della montagna trentina.</p>
     <div class="altscale" id="homeAltscale">
       <div class="seg current"><span class="dot"></span>El Malget</div>
