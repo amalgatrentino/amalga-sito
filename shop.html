@@ -34,6 +34,21 @@
   .negozio-row .img{ background:none; }
   .negozio-row .img img{ width:100%; height:100%; object-fit:cover; display:block; }
 
+  .eroico-layout{
+    display:grid; grid-template-columns:1fr; grid-template-areas:"lede" "foto" "rest";
+  }
+  .eroico-layout > .lede{ grid-area:lede; }
+  .eroico-layout .eroico-foto{ grid-area:foto; margin:28px auto 0; max-width:520px; }
+  .eroico-layout .eroico-rest{ grid-area:rest; }
+  .eroico-foto img{ width:100%; height:auto; display:block; border-radius:2px; }
+  @media(min-width:900px){
+    .eroico-layout{
+      grid-template-columns:1fr 360px; column-gap:40px;
+      grid-template-areas:"lede foto" "rest foto";
+    }
+    .eroico-layout .eroico-foto{ margin-top:0; max-width:360px; align-self:start; }
+  }
+
   .product-grid{
     display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:var(--line); border:1px solid var(--line);
     margin-top:40px;
@@ -265,24 +280,34 @@
     <span class="eyebrow">Il caseificio</span>
     <h2>Perché si chiama Eroico</h2>
     <div style="max-width:880px;">
-      <p class="lede">A Malga Bordolona, a 1.800 metri, l'Eroico ha pochi ingredienti: latte crudo vaccino, sale, caglio e fermenti.</p>
-      <p style="margin-top:18px; color:#544f3f;">Il latte crudo non perdona. Non c'è un passaggio dopo che aggiusta gli errori. Contano la stalla, le mani, la giornata, il tempo che si aspetta. Luca Alessandri è il casaro: il suo lavoro è tenere insieme tutto questo.</p>
+      <div class="eroico-layout">
+        <p class="lede">A Malga Bordolona, a 1.800 metri, l'Eroico ha pochi ingredienti: latte crudo vaccino, sale, caglio e fermenti.</p>
 
-      <img src="images/shop/luca-alessandri-eroico-mani-880.jpg" alt="Le mani di Luca Alessandri sollevano una forma di formaggio davanti alle assi di stagionatura." width="880" height="345" loading="lazy" style="width:100%; max-width:880px; height:auto; display:block; margin-top:28px; border-radius:2px;">
-      <p class="img-caption">Le mani di Luca Alessandri, casaro, in cantina con una forma.</p>
+        <div class="eroico-foto">
+          <img src="images/shop/luca-alessandri-eroico-tina-720.jpg" srcset="images/shop/luca-alessandri-eroico-tina-720.jpg 720w, images/shop/luca-alessandri-eroico-tina-1080.jpg 1080w" alt="Luca Alessandri sorride mentre lavora le forme di formaggio, visto attraverso il bordo di una tina di legno." width="720" height="960" loading="lazy">
+          <p class="img-caption">Luca Alessandri, casaro, al lavoro sulle forme.</p>
+        </div>
 
-      <p style="margin-top:28px; color:#544f3f;">Farlo in quota costa fatica. Si lavora lontano, con ritmi che non si accorciano. Esistono strade più comode. Eroico è il nome che abbiamo dato a chi sceglie questa.</p>
+        <div class="eroico-rest">
+          <p style="margin-top:18px; color:#544f3f;">Il latte crudo non perdona. Non c'è un passaggio dopo che aggiusta gli errori. Contano la stalla, le mani, la giornata, il tempo che si aspetta. Luca Alessandri è il casaro: il suo lavoro è tenere insieme tutto questo.</p>
 
-      <p style="margin-top:28px; color:#544f3f;">Sono tre formaggi.</p>
-      <ul style="margin-top:12px; color:#544f3f; padding-left:20px; line-height:1.6;">
-        <li>L'Eroico Fresco. Il nostrano di malga, fresco.</li>
-        <li>L'Eroico Stagionato. Oltre 12 mesi di stagionatura.</li>
-        <li>L'Eroico al Teroldego. 40 giorni nelle vinacce di Teroldego.</li>
-      </ul>
+          <img src="images/shop/luca-alessandri-eroico-mani-880.jpg" alt="Le mani di Luca Alessandri sollevano una forma di formaggio davanti alle assi di stagionatura." width="880" height="345" loading="lazy" style="width:100%; max-width:880px; height:auto; display:block; margin-top:28px; border-radius:2px;">
+          <p class="img-caption">Le mani di Luca Alessandri, casaro, in cantina con una forma.</p>
 
-      <p style="margin-top:28px; color:#544f3f;">Si comprano al negozio d'El Malget.</p>
+          <p style="margin-top:28px; color:#544f3f;">Farlo in quota costa fatica. Si lavora lontano, con ritmi che non si accorciano. Esistono strade più comode. Eroico è il nome che abbiamo dato a chi sceglie questa.</p>
 
-      <p style="margin-top:18px; font-style:italic; font-size:0.85rem; color:#6b6552;">Come per ogni formaggio a latte crudo, ne sconsigliamo il consumo a bambini, persone fragili e donne in gravidanza.</p>
+          <p style="margin-top:28px; color:#544f3f;">Sono tre formaggi.</p>
+          <ul style="margin-top:12px; color:#544f3f; padding-left:20px; line-height:1.6;">
+            <li>L'Eroico Fresco. Il nostrano di malga, fresco.</li>
+            <li>L'Eroico Stagionato. Oltre 12 mesi di stagionatura.</li>
+            <li>L'Eroico al Teroldego. 40 giorni nelle vinacce di Teroldego.</li>
+          </ul>
+
+          <p style="margin-top:28px; color:#544f3f;">Si comprano al negozio d'El Malget.</p>
+
+          <p style="margin-top:18px; font-style:italic; font-size:0.85rem; color:#6b6552;">Come per ogni formaggio a latte crudo, ne sconsigliamo il consumo a bambini, persone fragili e donne in gravidanza.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
