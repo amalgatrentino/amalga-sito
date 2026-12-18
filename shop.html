@@ -321,7 +321,8 @@
 
     <div style="margin-top:32px; max-width:640px;">
       <h3 style="color:var(--pine-deep); font-size:1.1rem;">Come si ordina</h3>
-      <p style="margin-top:8px; color:#544f3f;">Per prenotare il pane e le focacce scrivi a Katia su WhatsApp il martedì o il mercoledì. L'ultimo giorno per ordinare è mercoledì 16 dicembre. Il ritiro è al negozio d'El Malget, aperto dalle 9:00 alle 19:00 nei giorni di apertura del ristorante.</p>
+      <p style="margin-top:8px; color:#544f3f;">Per prenotare il pane e le focacce scrivi a Katia su WhatsApp. Si prenota e si ritira nel negozio d'El Malget, negli orari di apertura: dalle 9:00 alle 19:00, nei giorni in cui il ristorante è aperto. Pagamento in contanti o con carta.</p>
+      <p style="margin-top:8px; color:#544f3f;">Prodotti di Natale, Capodanno ed Epifania. Meglio ordinare con qualche giorno di anticipo.</p>
     </div>
 
     <div style="margin-top:28px; max-width:640px;">
@@ -411,23 +412,14 @@
     <p style="margin-top:8px; font-size:0.8rem; color:#544f3f; max-width:640px;">Allergeni: 1 cereali con glutine · 2 crostacei · 3 uova · 4 pesce · 5 arachidi · 6 soia · 7 latte · 8 frutta a guscio · 9 sedano · 10 senape · 11 sesamo · 12 anidride solforosa e solfiti · 13 lupini · 14 molluschi.</p>
   </div>
 </section>
-<script>
-  (function () {
-    var FINE_PANE = new Date('2026-12-16T23:59:59+01:00');
-    if (new Date() > FINE_PANE) {
-      var sezione = document.getElementById('pane-natale');
-      var jump = document.getElementById('jump-pane-natale');
-      if (sezione) sezione.hidden = true;
-      if (jump) jump.hidden = true;
-    }
-  })();
-</script>
 
 <section class="section alt gsap-reveal" id="biscotti-natale">
   <div class="wrap">
     <span class="eyebrow">Biscotti di Natale</span>
     <h2>Biscotti di Natale</h2>
     <p class="lede">Cinque varietà di biscotti fatti in casa, in confezioni da 200 g, si ritirano a El Malget.</p>
+    <p style="margin-top:18px; color:#544f3f;">Si prenota e si ritira nel negozio d'El Malget, negli orari di apertura: dalle 9:00 alle 19:00, nei giorni in cui il ristorante è aperto. Pagamento in contanti o con carta.</p>
+    <p style="margin-top:8px; color:#544f3f;">Prodotti di Natale, Capodanno ed Epifania. Meglio ordinare con qualche giorno di anticipo.</p>
 
     <div class="product-grid">
       <div class="product-card" data-name="Diamantini al cioccolato e sale" data-family="biscotti" data-unit-price="5" data-unit="confezioni" data-step="1" data-min="1" data-max="10" data-default="1" data-allergens="1,7">
@@ -502,17 +494,6 @@
     <p style="margin-top:8px; font-size:0.8rem; color:#544f3f; max-width:640px;">Allergeni: 1 cereali con glutine · 2 crostacei · 3 uova · 4 pesce · 5 arachidi · 6 soia · 7 latte · 8 frutta a guscio · 9 sedano · 10 senape · 11 sesamo · 12 anidride solforosa e solfiti · 13 lupini · 14 molluschi.</p>
   </div>
 </section>
-<script>
-  (function () {
-    var BISCOTTI_ORDINI_FINO = new Date('2026-12-16T23:59:59+01:00');
-    if (new Date() > BISCOTTI_ORDINI_FINO) {
-      var sezione = document.getElementById('biscotti-natale');
-      var jump = document.getElementById('jump-biscotti-natale');
-      if (sezione) sezione.hidden = true;
-      if (jump) jump.hidden = true;
-    }
-  })();
-</script>
 
 <section class="section gsap-reveal" id="riepilogo-ordine" hidden>
   <div class="wrap">
