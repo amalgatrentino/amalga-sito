@@ -53,6 +53,15 @@
   .menu-card .sub{display:block; font-style:italic; font-size:0.85rem; color:#6b6552; margin-top:6px;}
   .menu-card .cta-row{margin-top:20px;}
   @media(max-width:900px){.menu-grid{grid-template-columns:1fr;}}
+
+  .inverno-strip{
+    display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:32px;
+  }
+  .inverno-strip img{width:100%; height:320px; object-fit:cover; border-radius:2px; display:block;}
+  @media(max-width:760px){
+    .inverno-strip{grid-template-columns:1fr;}
+    .inverno-strip img{height:260px;}
+  }
 </style>
 <script type="application/ld+json">
 [
@@ -154,6 +163,11 @@
     <span class="eyebrow">Le feste a El Malget</span>
     <h2>Due menù per Natale e Capodanno</h2>
     <p class="lede">Il pranzo di Natale e la cena del 31 dicembre, a El Malget, a Tuenno: due appuntamenti con i piatti della nostra cucina di montagna. I posti sono limitati: conviene prenotare per tempo.</p>
+
+    <div class="inverno-strip">
+      <img src="images/inverno/lanterna.jpg" srcset="images/inverno/lanterna-m.jpg 700w, images/inverno/lanterna.jpg 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Una lanterna con l'albero di Natale sulla panca di El Malget" width="1600" height="1067" loading="lazy" decoding="async">
+      <img src="images/inverno/luci-davanzale.jpg" srcset="images/inverno/luci-davanzale-m.jpg 700w, images/inverno/luci-davanzale.jpg 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Le luci sul davanzale di El Malget, con il riflesso dell'alba nel vetro" width="1600" height="1067" loading="lazy" decoding="async">
+    </div>
 
     <div class="menu-grid">
       <div class="menu-card" id="menu-natale">

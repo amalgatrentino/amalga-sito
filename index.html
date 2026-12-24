@@ -92,6 +92,15 @@
     max-width:840px; color:var(--pine-deep);
   }
   .thesis-block p.lead em{font-style:italic; color:var(--clay-text);}
+
+  .inverno-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:40px;
+  }
+  .inverno-grid img{width:100%; height:260px; object-fit:cover; border-radius:2px; display:block;}
+  @media(max-width:760px){
+    .inverno-grid{grid-template-columns:1fr;}
+    .inverno-grid img{height:240px;}
+  }
 </style>
 </head>
 <body>
@@ -258,6 +267,23 @@
     <img src="images/persone/famiglia-legna.jpg" srcset="images/persone/famiglia-legna-m.jpg 700w, images/persone/famiglia-legna.jpg 1600w" sizes="(max-width: 760px) 100vw, 380px" alt="La famiglia di AMALGA" width="1600" height="1200" loading="lazy" decoding="async">
   </div>
 </div>
+
+<!-- INVERNO: foto del 23 dicembre 2026 -->
+<section class="section gsap-reveal" id="inverno">
+  <div class="wrap">
+    <span class="eyebrow">La stagione fredda</span>
+    <h2>Inverno a El Malget</h2>
+    <p class="lede">Le luci, il ghiaccio e i monti d'inverno, a Malga Pradedont.</p>
+    <div class="inverno-grid">
+      <img src="images/inverno/casa-luci.jpg" srcset="images/inverno/casa-luci-m.jpg 700w, images/inverno/casa-luci.jpg 1600w" sizes="(max-width: 760px) 100vw, 33vw" alt="El Malget con le luci sul tetto innevato, all'ora blu" width="1600" height="1067" loading="lazy" decoding="async">
+      <img src="images/inverno/luci-davanzale.jpg" srcset="images/inverno/luci-davanzale-m.jpg 700w, images/inverno/luci-davanzale.jpg 1600w" sizes="(max-width: 760px) 100vw, 33vw" alt="Le luci sul davanzale di El Malget, con il riflesso dell'alba nel vetro" width="1600" height="1067" loading="lazy" decoding="async">
+      <img src="images/inverno/monti-rosa.jpg" srcset="images/inverno/monti-rosa-m.jpg 700w, images/inverno/monti-rosa.jpg 1600w" sizes="(max-width: 760px) 100vw, 33vw" alt="I monti della Val di Non con la neve rosata dall'alba" width="1600" height="1067" loading="lazy" decoding="async">
+      <img src="images/inverno/insegna-brina.jpg" srcset="images/inverno/insegna-brina-m.jpg 700w, images/inverno/insegna-brina.jpg 1600w" sizes="(max-width: 760px) 100vw, 33vw" alt="L'insegna di El Malget sulla casa, con il prato coperto di brina" width="1600" height="1067" loading="lazy" decoding="async">
+      <img src="images/inverno/lanterna.jpg" srcset="images/inverno/lanterna-m.jpg 700w, images/inverno/lanterna.jpg 1600w" sizes="(max-width: 760px) 100vw, 33vw" alt="Una lanterna con l'albero di Natale sulla panca di El Malget" width="1600" height="1067" loading="lazy" decoding="async">
+      <img src="images/inverno/brina-alba.jpg" srcset="images/inverno/brina-alba-m.jpg 700w, images/inverno/brina-alba.jpg 1600w" sizes="(max-width: 760px) 100vw, 33vw" alt="Il prato ghiacciato e la linea arancio dell'alba sulle montagne" width="1600" height="1067" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
 
 <!-- FATTORE PER UN GIORNO -->
 <section class="section dark gsap-reveal" id="fattore">
