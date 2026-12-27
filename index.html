@@ -155,12 +155,11 @@
 </nav>
 
 <div class="wrap gsap-reveal">
-  <p style="background:var(--cream-2); border:1px solid var(--line); border-radius:2px; padding:16px 20px; margin-top:28px; max-width:640px; color:#544f3f;">Dal 21 novembre al 24 dicembre: mercatini di Natale, presepi e castelli in Val di Non. <a href="natale-in-val-di-non.html" style="color:var(--clay-text); text-decoration:underline;">Natale in Val di Non: calendario, castelli e un tavolo a El Malget</a></p>
-  <div id="box-feste-natale" style="background:var(--cream-2); border:1px solid var(--line); border-radius:2px; padding:16px 20px; margin-top:12px; max-width:640px;">
-    <p style="font-weight:600; color:var(--pine-deep); margin:0;">Natale e Capodanno a El Malget</p>
-    <p style="color:#544f3f; margin-top:6px;">Il pranzo di Natale e la cena del 31 dicembre. Scoprite i menù.</p>
+  <div id="box-feste-natale" style="background:var(--cream-2); border:1px solid var(--line); border-radius:2px; padding:16px 20px; margin-top:28px; max-width:640px;">
+    <p style="font-weight:600; color:var(--pine-deep); margin:0;">Capodanno a El Malget</p>
+    <p style="color:#544f3f; margin-top:6px;">Il cenone del 31 dicembre. Scoprite il menù.</p>
     <div class="cta-row" style="margin-top:14px;">
-      <a href="menu-natale-capodanno.html" class="cta dark">Scopri i menù di Natale e Capodanno</a>
+      <a href="menu-natale-capodanno.html" class="cta dark">Scopri il menù di Capodanno</a>
     </div>
   </div>
   <div id="box-immacolata" style="background:var(--cream-2); border:1px solid var(--line); border-radius:2px; padding:16px 20px; margin-top:12px; max-width:640px;">
@@ -173,7 +172,7 @@
 </div>
 <script>
   (function () {
-    var fine = new Date('2026-12-24T23:59:59+01:00');
+    var fine = new Date('2026-12-31T18:00:00+01:00');
     if (new Date() > fine) {
       var box = document.getElementById('box-feste-natale');
       if (box) box.hidden = true;
@@ -889,10 +888,10 @@
     var SHOP_POPUP_START = new Date('2026-12-04T00:00:00+01:00');
     var SHOP_POPUP_END = new Date('2027-01-06T23:59:59+01:00');
 
-    // Dal 15 al 24 dicembre il pop-up delle feste ha la precedenza su questo,
-    // per chi non l'ha ancora visto (stessa finestra di feste-popup).
+    // Dal 15 dicembre al 31 dicembre (18:00) il pop-up delle feste ha la precedenza
+    // su questo, per chi non l'ha ancora visto (stessa finestra di feste-popup).
     var FESTE_PRECEDENZA_START = new Date('2026-12-15T00:00:00+01:00');
-    var FESTE_PRECEDENZA_END = new Date('2026-12-24T23:59:59+01:00');
+    var FESTE_PRECEDENZA_END = new Date('2026-12-31T18:00:00+01:00');
     var now = new Date();
     var festeHaPrecedenza = false;
     try {
@@ -1066,9 +1065,9 @@
 
       <div class="feste-popup-hero">
         <p class="feste-popup-eyebrow">Le feste a El Malget</p>
-        <h2 id="feste-popup-title" class="feste-popup-title">Natale e Capodanno a El Malget</h2>
-        <p class="feste-popup-meta">Due tavole per le feste, in Val di Non.</p>
-        <p class="feste-popup-teaser">Pranzo di Natale, 25 dicembre ore 12:00. Cenone di Capodanno, 31 dicembre. Menù e prezzi nella pagina dedicata.</p>
+        <h2 id="feste-popup-title" class="feste-popup-title">Capodanno a El Malget</h2>
+        <p class="feste-popup-meta">Il cenone del 31 dicembre, in Val di Non.</p>
+        <p class="feste-popup-teaser">Cenone di Capodanno, 31 dicembre. Menù e prezzo nella pagina dedicata.</p>
 
         <svg viewBox="0 0 400 40" preserveAspectRatio="none">
           <path d="M0,40 L0,26 L60,10 L110,28 L170,4 L230,24 L290,12 L340,30 L400,18 L400,40 Z" fill="#D6A23F" opacity="0.25"/>
@@ -1077,7 +1076,7 @@
 
       <div class="feste-popup-body">
         <div class="feste-popup-actions">
-          <a class="feste-popup-btn feste-popup-btn-primary" href="menu-natale-capodanno.html">Scopri i menù</a>
+          <a class="feste-popup-btn feste-popup-btn-primary" href="menu-natale-capodanno.html">Scopri il menù di Capodanno</a>
           <button type="button" id="feste-popup-close-secondary" class="feste-popup-btn feste-popup-btn-ghost">Chiudi</button>
         </div>
       </div>
@@ -1107,7 +1106,7 @@
     }
 
     var CAMPAIGN_START = new Date('2026-12-01T00:00:00+01:00');
-    var CAMPAIGN_END = new Date('2026-12-24T23:59:59+01:00');
+    var CAMPAIGN_END = new Date('2026-12-31T18:00:00+01:00');
 
     var now = new Date();
     if (now >= CAMPAIGN_START && now <= CAMPAIGN_END && !alreadySeen && !window.__popupClaimed) {
